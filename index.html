@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USMEX | Estrategia Binacional México–Estados Unidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#223E95;
+    --blue-dark:#1a3178;
+    --navy:#061B3D;
+    --green:#13603D;
+    --white:#FFFFFF;
+    --gray-light:#F5F7FB;
+    --gray-soft:#EDF2F8;
+    --text-dark:#1F2937;
+    --text-muted:#6B7280;
+    --radius-lg:24px;
+    --radius-md:16px;
+    --radius-sm:10px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Figtree',-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--text-dark);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .container{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--blue);
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--blue);
+  }
+  .eyebrow.on-dark{color:#AFC0EE;}
+  .eyebrow.on-dark::before{background:#AFC0EE;}
+  h1,h2,h3,h4{
+    font-weight:600;
+    letter-spacing:-0.02em;
+    line-height:1.15;
+  }
+  h2{font-size:clamp(28px,3.4vw,42px);}
+  p{color:var(--text-muted);line-height:1.65;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-size:15px;
+    font-weight:600;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, background .3s ease, color .3s ease, border-color .3s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--blue);
+    color:#fff;
+  }
+  .btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 28px rgba(34,62,149,0.28);
+    background:var(--blue-dark);
+  }
+  .btn-secondary{
+    background:transparent;
+    color:var(--text-dark);
+    border-color:#D9DEE9;
+  }
+  .btn-secondary:hover{
+    transform:translateY(-3px);
+    border-color:var(--blue);
+    color:var(--blue);
+  }
+  .btn-white{
+    background:#fff;
+    color:var(--blue);
+  }
+  .btn-white:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 28px rgba(0,0,0,0.18);
+  }
+  .btn-outline-light{
+    background:transparent;
+    color:#fff;
+    border-color:rgba(255,255,255,0.5);
+  }
+  .btn-outline-light:hover{
+    transform:translateY(-3px);
+    background:rgba(255,255,255,0.12);
+    border-color:#fff;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;
+    top:22px;left:0;right:0;
+    z-index:1000;
+  }
+  .nav-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    padding:12px 14px 12px 26px;
+    max-width:1160px;
+    margin:0 auto;
+    background:rgba(15,23,42,0.55);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:999px;
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    box-shadow:0 12px 32px rgba(6,27,61,0.18);
+    transition:background .3s ease, box-shadow .3s ease;
+  }
+  header.scrolled .nav-wrap{
+    background:rgba(15,23,42,0.82);
+    box-shadow:0 16px 36px rgba(6,27,61,0.28);
+  }
+  .logo img{height:42px;width:auto;filter:brightness(0) invert(1);}
+  nav ul{display:flex;gap:30px;}
+  nav a{
+    font-size:14px;
+    font-weight:500;
+    color:rgba(255,255,255,0.85);
+    position:relative;
+    padding:4px 0;
+    transition:color .3s ease;
+  }
+  nav a:hover{color:#fff;}
+  nav a::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    width:0%;height:2px;
+    background:currentColor;
+    transition:width .3s ease;
+  }
+  nav a:hover::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:22px;}
+  .nav-right .btn-primary{padding:11px 22px;font-size:14px;}
+  .burger{
+    display:none;flex-direction:column;justify-content:space-between;
+    width:22px;height:15px;padding:0;gap:0;
+    background:none;border:none;cursor:pointer;
+  }
+  .burger span{width:22px;height:2px;background:#fff;transition:transform .3s cubic-bezier(.22,1,.36,1), opacity .3s ease;}
+  header.nav-open .burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  header.nav-open .burger span:nth-child(2){opacity:0;}
+  header.nav-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+  /* ---------- Mobile nav panel ---------- */
+  .mobile-panel{
+    display:none;
+    max-width:1160px;
+    margin:10px auto 0;
+    padding:0 26px;
+  }
+  .mobile-panel-inner{
+    background:rgba(15,23,42,0.94);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:20px;
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    box-shadow:0 16px 36px rgba(6,27,61,0.3);
+    padding:8px 22px 22px;
+    display:flex;flex-direction:column;
+    opacity:0;
+    transform:translateY(-14px);
+    pointer-events:none;
+    transition:opacity .35s cubic-bezier(.22,1,.36,1), transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  header.nav-open .mobile-panel-inner{
+    opacity:1;transform:translateY(0);pointer-events:auto;
+  }
+  .mobile-panel ul{display:flex;flex-direction:column;}
+  .mobile-panel li{border-bottom:1px solid rgba(255,255,255,0.08);}
+  .mobile-panel li:last-child{border-bottom:none;}
+  .mobile-panel ul a{
+    display:block;
+    color:rgba(255,255,255,0.88);
+    font-size:15.5px;font-weight:500;
+    padding:14px 4px;
+  }
+  .mobile-panel .btn-primary{width:100%;justify-content:center;margin-top:16px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    height:100vh;
+    min-height:720px;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+    color:#fff;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+  }
+  .hero-bg img{
+    width:100%;height:100%;object-fit:cover;
+    object-position:center;
+  }
+  .hero-bg::after{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(6,27,61,0.55) 0%, rgba(6,27,61,0.25) 30%, rgba(6,27,61,0.4) 55%, rgba(6,27,61,0.92) 100%),
+      radial-gradient(ellipse 780px 620px at 50% 66%, rgba(6,27,61,0.75), transparent 72%),
+      rgba(6,27,61,0.2);
+  }
+  .hero .container{display:flex;justify-content:center;}
+  .hero-content{
+    position:relative;z-index:2;
+    max-width:640px;
+    padding-bottom:170px;
+    text-align:center;
+  }
+  .hero h1{
+    font-size:clamp(38px,4.8vw,58px);
+    color:#fff;
+    margin-bottom:20px;
+  }
+  .hero-sub{
+    font-size:17px;
+    max-width:480px;
+    margin:0 auto 32px;
+    color:#D6DEF0;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+
+  /* ---------- Hero logo marquee ---------- */
+  .hero-partners{
+    position:absolute;left:0;right:0;bottom:44px;z-index:2;
+    padding:20px 0;
+  }
+  .hero-partners-track{
+    display:flex;
+    align-items:center;
+    gap:64px;
+    width:max-content;
+    animation:marquee 48s linear infinite;
+    mask-image:linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  }
+  .logo-chip{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    flex:none;
+    font-size:17px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:rgba(255,255,255,0.45);
+    white-space:nowrap;
+  }
+  .logo-chip svg{width:19px;height:19px;flex:none;}
+  @keyframes marquee{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ---------- reveal animation ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .stagger > *{transition-delay:calc(var(--i) * 90ms);}
+
+  /* ---------- Section generic ---------- */
+  section{padding:130px 0;}
+  .section-head{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:end;
+    margin-bottom:72px;
+  }
+  .section-head h2{margin-bottom:0;}
+  .section-head p{font-size:18px;max-width:440px;}
+
+  /* ---------- Services (bento masonry) ---------- */
+  .services{background:#fff;}
+  .service-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr 1fr;
+    grid-template-rows:290px 290px;
+    gap:22px;
+  }
+  .service-card:nth-child(1){grid-column:1/2;grid-row:1/3;}
+  .service-card:nth-child(2){grid-column:2/4;grid-row:1/2;}
+  .service-card:nth-child(3){grid-column:2/3;grid-row:2/3;}
+  .service-card:nth-child(4){grid-column:3/4;grid-row:2/3;}
+  .service-card{
+    position:relative;
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    background:var(--navy);
+  }
+  .service-card img{
+    position:absolute;inset:0;
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .65s cubic-bezier(.22,1,.36,1);
+  }
+  .service-card::after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(6,27,61,0.1) 0%, rgba(6,27,61,0.78) 100%);
+    transition:background .6s cubic-bezier(.22,1,.36,1);
+  }
+  .service-card-content{
+    position:absolute;inset:0;
+    padding:26px;
+    z-index:2;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+  }
+  .service-card-content .num{
+    font-size:13px;
+    color:#AFC0EE;
+    font-weight:600;
+    letter-spacing:.08em;
+    margin-bottom:10px;
+    display:block;
+    transition:transform .6s cubic-bezier(.22,1,.36,1);
+  }
+  .service-card-content h3{
+    font-size:21px;
+    margin-bottom:0;
+    font-weight:600;
+    transition:transform .6s cubic-bezier(.22,1,.36,1);
+  }
+  .service-card-content p{
+    font-size:14.5px;
+    color:#D6DEF0;
+    line-height:1.55;
+    max-width:320px;
+    margin-top:12px;
+  }
+  .service-arrow{
+    position:absolute;top:24px;right:24px;z-index:3;
+    width:44px;height:44px;border-radius:50%;
+    border:1px solid rgba(255,255,255,0.45);
+    display:flex;align-items:center;justify-content:center;
+    transition:background .55s cubic-bezier(.22,1,.36,1), border-color .55s ease, transform .55s cubic-bezier(.22,1,.36,1);
+  }
+  .service-arrow svg{width:16px;height:16px;stroke:#fff;transition:stroke .4s ease;}
+
+  /* Desktop: hide description by default, reveal on hover with premium motion */
+  .service-card-content p{
+    opacity:0;
+    max-height:0;
+    transform:translateY(14px);
+    overflow:hidden;
+    transition:opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1), max-height .6s cubic-bezier(.22,1,.36,1);
+  }
+  .service-card:hover .service-card-content p{
+    opacity:1;
+    max-height:140px;
+    transform:translateY(0);
+  }
+  .service-card:hover .service-card-content h3,
+  .service-card:hover .service-card-content .num{
+    transform:translateY(-6px);
+  }
+  .service-card:hover img{transform:scale(1.08);}
+  .service-card:hover::after{background:linear-gradient(180deg, rgba(6,27,61,0.3) 0%, rgba(6,27,61,0.92) 100%);}
+  .service-card:hover .service-arrow{background:#fff;border-color:#fff;transform:rotate(45deg);}
+  .service-card:hover .service-arrow svg{stroke:var(--blue);}
+
+  /* ---------- CTA strip ---------- */
+  .cta-strip{
+    background:var(--blue);
+    padding:90px 0;
+  }
+  .cta-strip .container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  .cta-strip h2{color:#fff;font-size:clamp(24px,2.6vw,32px);max-width:560px;}
+
+  /* ---------- Image + content block ---------- */
+  .split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:90px;
+    align-items:center;
+  }
+  .split.reverse .split-img{order:2;}
+  .split.reverse .split-content{order:1;}
+  .split-img{
+    position:relative;
+  }
+  .split-img img{
+    width:100%;height:100%;object-fit:cover;aspect-ratio:5/4.4;
+    border-radius:var(--radius-lg);
+    box-shadow:0 30px 60px rgba(6,27,61,0.14);
+  }
+  .split-float{
+    position:absolute;
+    left:-24px;bottom:-24px;
+    background:#fff;
+    border-radius:var(--radius-md);
+    padding:16px 20px;
+    box-shadow:0 20px 40px rgba(6,27,61,0.16);
+    min-width:200px;
+  }
+  .split-float .top{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;color:var(--text-muted);margin-bottom:10px;
+    font-weight:600;
+  }
+  .split-float .growth{color:var(--green);font-weight:700;}
+  .mini-chart{display:flex;align-items:flex-end;gap:5px;height:44px;}
+  .mini-chart div{flex:1;background:var(--blue);border-radius:3px 3px 0 0;opacity:.85;}
+
+  .split-content .eyebrow{margin-bottom:16px;}
+  .split-content h2{margin-bottom:22px;}
+  .split-content p{font-size:16px;margin-bottom:30px;}
+  .check-list li{
+    display:flex;gap:12px;align-items:flex-start;
+    margin-bottom:18px;font-size:16px;color:var(--text-dark);font-weight:500;
+  }
+  .check-list .tick{
+    flex:none;width:22px;height:22px;border-radius:6px;
+    background:var(--blue);
+    display:flex;align-items:center;justify-content:center;
+    margin-top:2px;
+  }
+  .check-list .tick svg{width:12px;height:12px;}
+
+  /* ---------- Story banner ---------- */
+  .banner{
+    position:relative;
+    height:70vh;
+    min-height:480px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+  }
+  .banner img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transform:scale(1.05);
+  }
+  .banner::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg, rgba(6,27,61,0.82) 0%, rgba(6,27,61,0.45) 60%, rgba(6,27,61,0.2) 100%);
+  }
+  .banner-content{
+    position:relative;z-index:2;
+    max-width:640px;
+    padding:0 32px;
+    margin:0 auto;
+    width:100%;
+  }
+  .banner-inner{
+    max-width:1240px;margin:0 auto;
+    padding:0 32px;
+    display:flex;flex-direction:column;align-items:flex-start;
+    gap:28px;
+    width:100%;
+    position:relative;z-index:2;
+  }
+  .banner h2{color:#fff;font-size:clamp(24px,3vw,36px);max-width:560px;}
+
+  /* ---------- Values ---------- */
+  .values{background:var(--white);text-align:center;}
+  .values .section-intro{max-width:640px;margin:0 auto 70px;}
+  .values .section-intro p{margin:0 auto;font-size:18px;}
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+    text-align:left;
+  }
+  .value-card{
+    padding:36px 30px;
+    border-radius:var(--radius-md);
+    border:1px solid #EAEDF4;
+    transition:transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s ease, border-color .4s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 34px rgba(6,27,61,0.1);
+    border-color:transparent;
+  }
+  .value-icon{
+    width:44px;height:44px;border-radius:12px;
+    background:var(--blue);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:22px;
+  }
+  .value-icon svg{width:20px;height:20px;stroke:#fff;}
+  .value-card h3{font-size:17px;margin-bottom:10px;}
+  .value-card p{font-size:15px;}
+
+  /* ---------- Process ---------- */
+  .process{
+    background:var(--blue);
+    color:#fff;
+    padding:160px 0;
+  }
+  .process-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:70px;
+    align-items:center;
+  }
+  .process h2{color:#fff;margin-bottom:18px;}
+  .process p{color:#C9D4F0;font-size:18px;margin-bottom:34px;}
+  .process-cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+  }
+  .process-card{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:var(--radius-md);
+    padding:34px 28px;
+    transition:transform .4s cubic-bezier(.22,1,.36,1), background .4s ease;
+  }
+  .process-card:hover{
+    transform:translateY(-6px);
+    background:rgba(255,255,255,0.14);
+  }
+  .process-card .num{
+    font-size:30px;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:14px;
+    display:block;
+    font-family:'Figtree',sans-serif;
+  }
+  .process-card h4{font-size:16px;margin-bottom:8px;color:#fff;font-weight:600;}
+  .process-card p{font-size:15px;color:#C9D4F0;margin:0;}
+
+  /* ---------- Results ---------- */
+  .results-img-wrap{position:relative;}
+  .person-float{
+    position:absolute;
+    left:-20px;bottom:-24px;
+    z-index:3;
+    background:#fff;
+    border-radius:var(--radius-md);
+    padding:16px 20px;
+    box-shadow:0 20px 40px rgba(6,27,61,0.16);
+    display:flex;align-items:center;gap:14px;
+    min-width:230px;
+  }
+  .person-float .dot{
+    width:44px;height:44px;border-radius:50%;
+    background:var(--gray-soft);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--blue);font-weight:700;font-size:14px;
+    flex:none;
+  }
+  .person-float .name{font-size:15px;font-weight:700;color:var(--navy);}
+  .person-float .role{font-size:12.5px;color:var(--text-muted);margin-top:2px;}
+
+  /* ---------- Testimonials ---------- */
+  .testimonials{background:var(--gray-light);}
+  .testi-track-wrap{
+    overflow:hidden;
+    width:100%;
+    mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+  .testi-track{
+    display:flex;
+    gap:22px;
+    width:max-content;
+    animation:testiMarquee 70s linear infinite;
+  }
+  .testi-track:hover{animation-play-state:paused;}
+  @keyframes testiMarquee{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  .testi-card{
+    flex:none;
+    width:320px;
+    background:#fff;
+    border-radius:var(--radius-md);
+    padding:32px 28px;
+    box-shadow:0 8px 24px rgba(6,27,61,0.05);
+  }
+  .stars{color:var(--green);font-size:13px;margin-bottom:14px;letter-spacing:2px;}
+  .testi-card p.quote{
+    font-size:16px;
+    color:var(--text-dark);
+    margin-bottom:20px;
+    line-height:1.6;
+  }
+  .testi-person{display:flex;align-items:center;gap:12px;}
+  .testi-avatar{
+    width:38px;height:38px;border-radius:50%;
+    flex:none;
+    object-fit:cover;
+  }
+  .testi-person .name{font-size:14px;font-weight:600;color:var(--text-dark);}
+  .testi-person .role{font-size:12px;color:var(--text-muted);}
+
+  /* ---------- Podcast ---------- */
+  .podcast{background:var(--gray-light);}
+  .podcast-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .podcast-card{display:block;}
+  .podcast-thumb{
+    position:relative;
+    border-radius:var(--radius-md);
+    overflow:hidden;
+    aspect-ratio:16/9;
+    margin-bottom:18px;
+  }
+  .podcast-thumb img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .6s ease;
+  }
+  .podcast-card:hover .podcast-thumb img{transform:scale(1.06);}
+  .podcast-thumb::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(6,27,61,0.1) 0%, rgba(6,27,61,0.35) 100%);
+  }
+  .podcast-play{
+    position:absolute;top:50%;left:50%;z-index:2;
+    transform:translate(-50%,-50%);
+    width:56px;height:56px;border-radius:50%;
+    background:rgba(255,255,255,0.92);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .35s cubic-bezier(.22,1,.36,1), background .3s ease;
+  }
+  .podcast-play svg{width:18px;height:18px;fill:var(--blue);margin-left:2px;}
+  .podcast-card:hover .podcast-play{transform:translate(-50%,-50%) scale(1.1);background:#fff;}
+  .podcast-duration{
+    position:absolute;right:10px;bottom:10px;z-index:2;
+    background:rgba(6,27,61,0.85);
+    color:#fff;font-size:12px;font-weight:600;
+    padding:3px 8px;border-radius:6px;
+  }
+  .podcast-card h3{font-size:16.5px;margin-bottom:8px;font-weight:600;line-height:1.35;}
+  .podcast-meta{font-size:13px;color:var(--text-muted);}
+
+  /* ---------- Insights ---------- */
+  .insights-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .insight-card{
+    position:relative;
+    border-radius:var(--radius-md);
+    overflow:hidden;
+    aspect-ratio:4/3.3;
+  }
+  .insight-card img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .6s ease, filter .4s ease;
+  }
+  .insight-card:hover img{transform:scale(1.07);filter:brightness(0.7);}
+  .insight-card::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(6,27,61,0) 30%, rgba(6,27,61,0.88) 100%);
+  }
+  .insight-tag{
+    position:absolute;top:16px;left:16px;z-index:3;
+    background:#fff;
+    color:var(--blue);
+    font-size:11px;font-weight:700;
+    padding:6px 12px;border-radius:999px;
+  }
+  .insight-content{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;
+    padding:22px;color:#fff;
+  }
+  .insight-content h3{font-size:17px;margin-bottom:10px;font-weight:600;}
+  .insight-content .read-more{
+    font-size:13px;font-weight:600;color:#AFC0EE;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+
+  /* ---------- Final CTA + Footer ---------- */
+  .final-cta{
+    background:var(--navy);
+    padding:70px 0 0;
+  }
+  .final-cta-top{
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:24px;
+    padding-bottom:60px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .final-cta-top h2{color:#fff;max-width:560px;}
+  footer{padding:60px 0 30px;}
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;
+    gap:30px;
+    padding-bottom:40px;
+  }
+  .footer-grid h4{
+    color:#fff;font-size:14px;margin-bottom:18px;font-weight:600;
+    letter-spacing:.02em;
+  }
+  .footer-grid li{margin-bottom:11px;}
+  .footer-grid a{
+    color:#AEB8CC;font-size:14px;
+    transition:color .3s ease;
+  }
+  .footer-grid a:hover{color:#fff;}
+  .footer-brand p{color:#AEB8CC;font-size:15px;margin:16px 0 20px;max-width:280px;}
+  .footer-logo img{height:46px;filter:brightness(0) invert(1);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:26px;border-top:1px solid rgba(255,255,255,0.08);
+    flex-wrap:wrap;gap:16px;
+  }
+  .footer-bottom p{color:#7C87A0;font-size:13px;}
+  .social-row{display:flex;gap:14px;}
+  .social-row a{
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,0.06);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;transition:background .3s ease, transform .3s ease;
+  }
+  .social-row a:hover{background:var(--blue);transform:translateY(-3px);}
+  .social-row svg{width:17px;height:17px;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1000px){
+    .section-head, .split, .process-grid{grid-template-columns:1fr;}
+    .hero{min-height:600px;}
+    .hero-content{padding-bottom:110px;}
+    .section-head{gap:20px;margin-bottom:40px;}
+    .service-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:none;}
+    .service-card:nth-child(1),.service-card:nth-child(2),.service-card:nth-child(3),.service-card:nth-child(4){grid-column:auto;grid-row:auto;}
+    .service-card{aspect-ratio:3/3.3;}
+    .service-card-content p{opacity:1;max-height:none;transform:none;}
+    .service-card:hover .service-card-content h3,
+    .service-card:hover .service-card-content .num{transform:none;}
+    .value-grid{grid-template-columns:repeat(2,1fr);}
+    .insights-grid,.podcast-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:repeat(2,1fr);}
+    .split.reverse .split-img, .split.reverse .split-content{order:initial;}
+    nav{display:none;}
+    .burger{display:flex;}
+    .mobile-panel{display:block;}
+    .nav-wrap{padding:10px 10px 10px 20px;margin:0 16px;}
+    .mobile-panel{margin-top:10px;padding:0 16px;}
+    .process{padding:110px 0;}
+  }
+  @media (max-width:640px){
+    section{padding:70px 0;}
+    .hero-content{padding-bottom:90px;}
+    .service-grid,.value-grid,.process-cards,.footer-grid{grid-template-columns:1fr;}
+    .service-card{aspect-ratio:4/3.4;}
+    .testi-card{width:280px;}
+    .cta-strip .container{flex-direction:column;align-items:flex-start;}
+    .banner-inner{flex-direction:column;align-items:flex-start;}
+    .final-cta-top{flex-direction:column;align-items:flex-start;}
+    .nav-right .btn-primary{padding:9px 16px;font-size:13px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="nav-wrap">
+    <a href="#" class="logo"><img src="https://assets.cdn.filesafe.space/lMtfSoqvcKCpllnIKlGy/media/6a46b81f62d435fa9553fbed.png" alt="USMEX"></a>
+    <nav>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#">Empresas</a></li>
+        <li><a href="#">Visas</a></li>
+        <li><a href="#">Impuestos</a></li>
+        <li><a href="#podcast">Podcast</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="#contacto" class="btn btn-primary">Agenda una Asesoría</a>
+      <button type="button" class="burger" id="burgerBtn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-panel">
+    <div class="mobile-panel-inner">
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#">Empresas</a></li>
+        <li><a href="#">Visas</a></li>
+        <li><a href="#">Impuestos</a></li>
+        <li><a href="#podcast">Podcast</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <a href="#contacto" class="btn btn-primary">Agenda una Asesoría</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img id="heroImg" src="https://images.unsplash.com/photo-1758599543152-a73184816eba?auto=format&fit=crop&w=2400&q=80" alt="Cierre de acuerdo de negocios USMEX">
+  </div>
+  <div class="container">
+    <div class="hero-content reveal in" style="transition-delay:.05s">
+      <h1>Expande tu negocio hacia Estados Unidos</h1>
+      <p class="hero-sub">Con nuestra experiencia y dedicación, te ayudamos a estructurar tu operación, sortear riesgos legales y fiscales, y alcanzar tus metas de expansión entre México y Estados Unidos.</p>
+      <div class="hero-ctas">
+        <a href="#contacto" class="btn btn-primary">Agenda una Asesoría</a>
+        <a href="#servicios" class="btn btn-outline-light">Conoce nuestros servicios</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-partners reveal in" style="transition-delay:.2s">
+    <div class="hero-partners-track">
+      <span class="logo-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg>Vertex</span>
+      <span class="logo-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2Z"/></svg>Northbridge</span>
+      <span class="logo-chip">Meridian</span>
+      <span class="logo-chip"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1" fill="currentColor"/><rect x="14" y="4" width="6" height="6" rx="1" fill="currentColor"/><rect x="4" y="14" width="6" height="6" rx="1" fill="currentColor"/><rect x="14" y="14" width="6" height="6" rx="1" fill="currentColor"/></svg>Anchorline</span>
+      <span class="logo-chip"><svg viewBox="0 0 24 24"><path d="M12 3 21 20H3L12 3Z" fill="currentColor"/></svg>Bluepeak</span>
+      <span class="logo-chip">Cortex</span>
+      <span class="logo-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg>Horizon Group</span>
+      <span class="logo-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg>Vertex</span>
+      <span class="logo-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2Z"/></svg>Northbridge</span>
+      <span class="logo-chip">Meridian</span>
+      <span class="logo-chip"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1" fill="currentColor"/><rect x="14" y="4" width="6" height="6" rx="1" fill="currentColor"/><rect x="4" y="14" width="6" height="6" rx="1" fill="currentColor"/><rect x="14" y="14" width="6" height="6" rx="1" fill="currentColor"/></svg>Anchorline</span>
+      <span class="logo-chip"><svg viewBox="0 0 24 24"><path d="M12 3 21 20H3L12 3Z" fill="currentColor"/></svg>Bluepeak</span>
+      <span class="logo-chip">Cortex</span>
+      <span class="logo-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg>Horizon Group</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Nuestros servicios</div>
+        <h2>Ofrecemos soluciones estratégicas para cada etapa de tu expansión.</h2>
+      </div>
+      <p>USMEX integra visión empresarial, fiscal y migratoria para ayudar a empresarios e inversionistas a tomar mejores decisiones entre México y Estados Unidos.</p>
+    </div>
+    <div class="service-grid stagger">
+      <div class="service-card reveal" style="--i:0">
+        <img src="https://images.unsplash.com/photo-1775463806530-6e52206f7412?auto=format&fit=crop&w=900&q=80" alt="Creación de empresas">
+        <div class="service-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></div>
+        <div class="service-card-content">
+          <span class="num">01</span>
+          <h3>Creación de Empresas</h3>
+          <p>Constituimos la estructura empresarial más adecuada para tus objetivos comerciales en Estados Unidos.</p>
+        </div>
+      </div>
+      <div class="service-card reveal" style="--i:1">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Estrategia empresarial">
+        <div class="service-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></div>
+        <div class="service-card-content">
+          <span class="num">02</span>
+          <h3>Estrategia Empresarial</h3>
+          <p>Analizamos tu modelo de negocio y definimos una ruta clara antes de invertir tiempo y recursos.</p>
+        </div>
+      </div>
+      <div class="service-card reveal" style="--i:2">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80" alt="Visas empresariales">
+        <div class="service-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></div>
+        <div class="service-card-content">
+          <span class="num">03</span>
+          <h3>Visas Empresariales</h3>
+          <p>Te ayudamos a identificar la mejor alternativa migratoria según tu proyecto de inversión o expansión.</p>
+        </div>
+      </div>
+      <div class="service-card reveal" style="--i:3">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" alt="Impuestos y contabilidad">
+        <div class="service-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></div>
+        <div class="service-card-content">
+          <span class="num">04</span>
+          <h3>Impuestos y Contabilidad</h3>
+          <p>Organizamos tus obligaciones fiscales y tu operación financiera con visión binacional.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip reveal">
+  <div class="container">
+    <h2>¿Necesitas una estrategia personalizada?</h2>
+    <a href="#contacto" class="btn btn-white">Agenda una asesoría estratégica →</a>
+  </div>
+</div>
+
+<!-- STRATEGIC APPROACH -->
+<section>
+  <div class="container split">
+    <div class="split-img reveal">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="Reunión de estrategia">
+      <div class="split-float">
+        <div class="top"><span>Crecimiento</span><span class="growth">+30%</span></div>
+        <div class="mini-chart">
+          <div style="height:35%"></div><div style="height:50%"></div><div style="height:40%"></div>
+          <div style="height:65%"></div><div style="height:55%"></div><div style="height:80%"></div><div style="height:70%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="split-content reveal" style="transition-delay:.1s">
+      <div class="eyebrow">Nuestro enfoque</div>
+      <h2>Un enfoque innovador para la expansión binacional.</h2>
+      <p>Acompañamos a empresarios e inversionistas con una visión integral que conecta estructura empresarial, planeación fiscal y estrategia migratoria para facilitar decisiones más seguras y sostenibles.</p>
+      <ul class="check-list">
+        <li><span class="tick"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 12L13 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Estrategia alineada con tus objetivos empresariales</li>
+        <li><span class="tick"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 12L13 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Visión integral de empresa, impuestos y operación</li>
+        <li><span class="tick"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 12L13 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Acompañamiento claro antes y después del primer paso</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STORY BANNER -->
+<div class="banner reveal">
+  <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80" alt="Trayectoria USMEX">
+  <div class="banner-inner">
+    <h2>Más de una trayectoria construyendo claridad para decisiones de crecimiento.</h2>
+    <a href="#contacto" class="btn btn-outline-light">Conoce nuestra historia</a>
+  </div>
+</div>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="container">
+    <div class="section-intro reveal">
+      <div class="eyebrow" style="justify-content:center">Lo que nos distingue</div>
+      <h2>Generamos valor real para cada proyecto.</h2>
+      <p>Nuestro trabajo no termina con un trámite. Diseñamos estrategias que ayudan a operar con más claridad, orden y confianza.</p>
+    </div>
+    <div class="value-grid stagger">
+      <div class="value-card reveal" style="--i:0">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/></svg></div>
+        <h3>Enfoque Binacional</h3>
+        <p>Integramos México y Estados Unidos en una sola estrategia.</p>
+      </div>
+      <div class="value-card reveal" style="--i:1">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 3v5h5"/></svg></div>
+        <h3>Acompañamiento Integral</h3>
+        <p>Te guiamos antes, durante y después del proceso.</p>
+      </div>
+      <div class="value-card reveal" style="--i:2">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5Z"/></svg></div>
+        <h3>Soluciones Personalizadas</h3>
+        <p>Diseñamos rutas adaptadas a tus objetivos y etapa de crecimiento.</p>
+      </div>
+      <div class="value-card reveal" style="--i:3">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/></svg></div>
+        <h3>Visión Empresarial</h3>
+        <p>Pensamos como aliados estratégicos, no solo como ejecutores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="container process-grid">
+    <div class="reveal">
+      <div class="eyebrow on-dark">Nuestro proceso</div>
+      <h2>Así trabajamos contigo.</h2>
+      <p>Un proceso claro para entender tu proyecto, estructurar la estrategia correcta y acompañar su implementación.</p>
+      <a href="#contacto" class="btn btn-white">Conoce más</a>
+    </div>
+    <div class="process-cards stagger">
+      <div class="process-card reveal" style="--i:0">
+        <span class="num">01</span>
+        <h4>Diagnóstico</h4>
+        <p>Analizamos tu situación actual, objetivos y posibles riesgos.</p>
+      </div>
+      <div class="process-card reveal" style="--i:1">
+        <span class="num">02</span>
+        <h4>Estructura</h4>
+        <p>Definimos la ruta empresarial, fiscal y operativa más adecuada.</p>
+      </div>
+      <div class="process-card reveal" style="--i:2">
+        <span class="num">03</span>
+        <h4>Implementación</h4>
+        <p>Acompañamos la ejecución y organización del proceso.</p>
+      </div>
+      <div class="process-card reveal" style="--i:3">
+        <span class="num">04</span>
+        <h4>Seguimiento</h4>
+        <p>Te ayudamos a fortalecer la operación después del primer paso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section>
+  <div class="container split">
+    <div class="split-img results-img-wrap reveal">
+      <img src="https://assets.cdn.filesafe.space/lMtfSoqvcKCpllnIKlGy/media/6a43e45ab76c4ad15a925f04.webp" alt="Jesús Solórzano, Founder y CEO de USMEX" style="aspect-ratio:4/4.6;object-position:center 15%;">
+      <div class="person-float">
+        <div>
+          <div class="name">Jesús Solórzano</div>
+          <div class="role">Founder & CEO, USMEX</div>
+        </div>
+      </div>
+    </div>
+    <div class="split-content reveal" style="transition-delay:.1s">
+      <div class="eyebrow">Nuestra experiencia</div>
+      <h2>Construimos soluciones que impulsan resultados.</h2>
+      <p>USMEX ayuda a tomar decisiones mejor estructuradas para que empresarios e inversionistas puedan crecer con mayor tranquilidad entre México y Estados Unidos.</p>
+      <ul class="check-list">
+        <li><span class="tick"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 12L13 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Claridad estratégica</li>
+        <li><span class="tick"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 12L13 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Orden fiscal</li>
+        <li><span class="tick"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 12L13 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Expansión estructurada</li>
+      </ul>
+      <a href="#contacto" class="btn btn-primary">Agenda una asesoría</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Testimonios</div>
+        <h2>La confianza de quienes ya avanzaron con nosotros.</h2>
+      </div>
+      <p>Espacio para testimonios reales de empresarios, inversionistas y clientes que encontraron claridad, estructura y acompañamiento en su expansión.</p>
+    </div>
+    <div class="testi-track-wrap reveal">
+      <div class="testi-track">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"El acompañamiento fue claro desde el primer día. Entendimos exactamente qué estructura necesitábamos."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Carlos Ramírez">
+            <div><div class="name">Carlos Ramírez</div><div class="role">Fundador, empresa de manufactura</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"USMEX nos ayudó a conectar la parte fiscal con la migratoria. Todo el proceso se sintió ordenado."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://randomuser.me/api/portraits/women/65.jpg" alt="María González">
+            <div><div class="name">María González</div><div class="role">Inversionista, sector retail</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"La visión binacional marcó la diferencia. Sentimos respaldo estratégico en cada decisión."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://randomuser.me/api/portraits/men/22.jpg" alt="Jorge Martínez">
+            <div><div class="name">Jorge Martínez</div><div class="role">CEO, empresa de logística</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Nos dieron claridad sobre nuestra estructura fiscal antes de dar cualquier paso en Estados Unidos."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://randomuser.me/api/portraits/women/33.jpg" alt="Ana López">
+            <div><div class="name">Ana López</div><div class="role">Directora, firma consultora</div></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"El acompañamiento fue claro desde el primer día. Entendimos exactamente qué estructura necesitábamos."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Carlos Ramírez">
+            <div><div class="name">Carlos Ramírez</div><div class="role">Fundador, empresa de manufactura</div></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"USMEX nos ayudó a conectar la parte fiscal con la migratoria. Todo el proceso se sintió ordenado."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://randomuser.me/api/portraits/women/65.jpg" alt="María González">
+            <div><div class="name">María González</div><div class="role">Inversionista, sector retail</div></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"La visión binacional marcó la diferencia. Sentimos respaldo estratégico en cada decisión."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://randomuser.me/api/portraits/men/22.jpg" alt="Jorge Martínez">
+            <div><div class="name">Jorge Martínez</div><div class="role">CEO, empresa de logística</div></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Nos dieron claridad sobre nuestra estructura fiscal antes de dar cualquier paso en Estados Unidos."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://randomuser.me/api/portraits/women/33.jpg" alt="Ana López">
+            <div><div class="name">Ana López</div><div class="role">Directora, firma consultora</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PODCAST -->
+<section class="podcast" id="podcast">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Podcast</div>
+        <h2>Escucha el USMEX Podcast.</h2>
+      </div>
+      <p>Conversaciones sobre visas, estructura empresarial e impuestos para quienes construyen su negocio entre México y Estados Unidos.</p>
+    </div>
+    <div class="podcast-grid stagger">
+      <a href="https://www.youtube.com/watch?v=jxIKfvlHvdY" target="_blank" rel="noopener" class="podcast-card reveal" style="--i:0">
+        <div class="podcast-thumb">
+          <img src="https://img.youtube.com/vi/jxIKfvlHvdY/hqdefault.jpg" alt="USMEX Podcast #3 – Visa E-2: La Visa del Inversionista">
+          <div class="podcast-play"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8L6 4Z"/></svg></div>
+          <span class="podcast-duration">50:17</span>
+        </div>
+        <h3>USMEX Podcast #3 – Visa E-2: La Visa del Inversionista</h3>
+        <div class="podcast-meta">82 vistas • hace 13 días</div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=rpAw751hUCo" target="_blank" rel="noopener" class="podcast-card reveal" style="--i:1">
+        <div class="podcast-thumb">
+          <img src="https://img.youtube.com/vi/rpAw751hUCo/hqdefault.jpg" alt="USMEX Podcast #2 – LLC vs INC: Lo que debes saber">
+          <div class="podcast-play"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8L6 4Z"/></svg></div>
+          <span class="podcast-duration">34:08</span>
+        </div>
+        <h3>USMEX Podcast #2 – LLC vs INC: Lo que debes saber</h3>
+        <div class="podcast-meta">48 vistas • hace 1 mes</div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=J1Ago3ghbGY" target="_blank" rel="noopener" class="podcast-card reveal" style="--i:2">
+        <div class="podcast-thumb">
+          <img src="https://img.youtube.com/vi/J1Ago3ghbGY/hqdefault.jpg" alt="USMEX Podcast #1 – ¿Qué es USMEX Services?">
+          <div class="podcast-play"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8L6 4Z"/></svg></div>
+          <span class="podcast-duration">30:07</span>
+        </div>
+        <h3>USMEX Podcast #1 – ¿Qué es USMEX Services?</h3>
+        <div class="podcast-meta">56 vistas • hace 2 meses</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Insights</div>
+        <h2>Explora ideas para tomar mejores decisiones.</h2>
+      </div>
+      <p>Contenido sobre creación de empresas, impuestos, inversión, visas y crecimiento empresarial entre México y Estados Unidos.</p>
+    </div>
+    <div class="insights-grid stagger">
+      <div class="insight-card reveal" style="--i:0">
+        <span class="insight-tag">Empresas</span>
+        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=800&q=80" alt="Estructura de empresa en Estados Unidos">
+        <div class="insight-content">
+          <h3>Cómo estructurar tu empresa en Estados Unidos</h3>
+          <span class="read-more">Leer más →</span>
+        </div>
+      </div>
+      <div class="insight-card reveal" style="--i:1">
+        <span class="insight-tag">Visas</span>
+        <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80" alt="Visas de negocios">
+        <div class="insight-content">
+          <h3>Visas de negocios: qué evaluar antes de decidir</h3>
+          <span class="read-more">Leer más →</span>
+        </div>
+      </div>
+      <div class="insight-card reveal" style="--i:2">
+        <span class="insight-tag">Impuestos</span>
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="Planeación fiscal binacional">
+        <div class="insight-content">
+          <h3>Planeación fiscal para empresarios binacionales</h3>
+          <span class="read-more">Leer más →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA + FOOTER -->
+<div class="final-cta" id="contacto">
+  <div class="container final-cta-top reveal">
+    <h2>¿Listo para transformar tu expansión?</h2>
+    <a href="#" class="btn btn-white">Agenda una asesoría →</a>
+  </div>
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo"><img src="https://assets.cdn.filesafe.space/lMtfSoqvcKCpllnIKlGy/media/6a46b81f62d435fa9553fbed.png" alt="USMEX"></a>
+          <p>USMEX acompaña a empresarios e inversionistas en la estructuración, expansión y fortalecimiento de negocios entre México y Estados Unidos.</p>
+          <div class="social-row">
+            <a href="https://www.facebook.com/109496757201712" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M14 9h3V6h-3c-1.66 0-3 1.34-3 3v2H9v3h2v6h3v-6h3l1-3h-4V9c0-.55.45-1 1-1Z" fill="currentColor"/></svg>
+            </a>
+            <a href="https://www.instagram.com/usmexservices/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/us-mex-legal-business-services" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6.94 8.5H4V20h2.94V8.5ZM5.47 4a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 5.47 4ZM20 13.4c0-3.02-1.6-4.43-3.74-4.43-1.72 0-2.49.95-2.92 1.6V8.5H10.4c.04.85 0 12 0 12h2.94v-6.7c0-.36.03-.72.13-.98.29-.72.95-1.47 2.06-1.47 1.45 0 2.03 1.1 2.03 2.72V20H20v-6.6Z" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Sobre USMEX</a></li>
+            <li><a href="#podcast">Podcast</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#">Creación de Empresas</a></li>
+            <li><a href="#">Visas Empresariales</a></li>
+            <li><a href="#">Impuestos</a></li>
+            <li><a href="#">Contabilidad</a></li>
+            <li><a href="#">Consultoría Empresarial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ubicaciones</h4>
+          <ul>
+            <li><a href="#">México</a></li>
+            <li><a href="#">Estados Unidos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Aviso de Privacidad</a></li>
+            <li><a href="#">Términos y Condiciones</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 USMEX Legal Business Services. Todos los derechos reservados.</p>
+        <p>Hecho para empresarios binacionales.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+
+  // ---------- Premium smooth scroll (Lenis) ----------
+  let lenis = null;
+  if(!prefersReduced && !isCoarsePointer && window.Lenis){
+    lenis = new Lenis({
+      duration: 0.7,
+      easing: (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)), // exponential ease-out
+      smoothWheel: true,
+      wheelMultiplier: 1.3,
+      touchMultiplier: 1,
+      infinite: false,
+    });
+    document.documentElement.style.scrollBehavior = 'auto';
+    const raf = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    };
+    requestAnimationFrame(raf);
+  }
+
+  // Anchor links: smooth scroll to target, accounting for the floating header
+  document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if(!target) return;
+      e.preventDefault();
+      const offset = -100;
+      if(lenis){
+        lenis.scrollTo(target, { offset, duration: 1.2 });
+      } else {
+        const y = target.getBoundingClientRect().top + window.scrollY + offset;
+        window.scrollTo({ top: y, behavior: prefersReduced ? 'auto' : 'smooth' });
+      }
+    });
+  });
+
+  // Header shadow on scroll
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
+  if(lenis){ lenis.on('scroll', onScroll); } else { window.addEventListener('scroll', onScroll); }
+
+  // Mobile nav panel
+  const burgerBtn = document.getElementById('burgerBtn');
+  const closeMobileNav = () => {
+    header.classList.remove('nav-open');
+    burgerBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    if(lenis) lenis.start();
+  };
+  burgerBtn.addEventListener('click', () => {
+    const isOpen = header.classList.toggle('nav-open');
+    burgerBtn.setAttribute('aria-expanded', String(isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    if(lenis){ isOpen ? lenis.stop() : lenis.start(); }
+  });
+  document.querySelectorAll('.mobile-panel a').forEach(a => a.addEventListener('click', closeMobileNav));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Hero parallax + settle
+  const heroImg = document.getElementById('heroImg');
+  if(!prefersReduced){
+    const onHeroScroll = () => {
+      const y = window.scrollY;
+      if(y < 700){
+        heroImg.style.transform = `scale(1.08) translateY(${y * 0.06}px)`;
+      }
+    };
+    if(lenis){ lenis.on('scroll', onHeroScroll); } else { window.addEventListener('scroll', onHeroScroll); }
+    setTimeout(() => { heroImg.style.transform = 'scale(1) translateY(0)'; }, 60);
+  } else {
+    heroImg.style.transform = 'none';
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
